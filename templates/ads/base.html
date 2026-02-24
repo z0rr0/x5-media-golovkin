@@ -1,0 +1,21 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>{% block title %}Ad Cabinet{% endblock %}</title>
+</head>
+<body>
+  <div>
+    {% if user.is_authenticated %}
+      <strong>{{ user.username }}</strong> |
+      <a href="{% url 'campaign_list' %}">Кампании</a> |
+      <form method="post" action="{% url 'logout' %}" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit">Выйти</button>
+      </form>
+    {% endif %}
+  </div>
+  <hr />
+  {% block content %}{% endblock %}
+</body>
+</html>

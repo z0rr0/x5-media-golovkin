@@ -1,0 +1,10 @@
+﻿{% extends 'ads/base.html' %}
+{% block title %}Объявление{% endblock %}
+{% block content %}
+<h1>{% if object %}Изменить объявление{% else %}Добавить объявление{% endif %}</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Сохранить</button>
+</form>
+{% endblock %}

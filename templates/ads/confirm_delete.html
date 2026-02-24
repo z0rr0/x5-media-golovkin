@@ -1,0 +1,10 @@
+﻿{% extends 'ads/base.html' %}
+{% block title %}Удаление{% endblock %}
+{% block content %}
+<h1>Подтвердите удаление</h1>
+<form method="post">
+  {% csrf_token %}
+  <p>Вы уверены, что хотите удалить объект?</p>
+  <button type="submit">Удалить</button>
+</form>
+{% endblock %}

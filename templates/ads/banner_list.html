@@ -1,0 +1,45 @@
+﻿{% extends 'ads/base.html' %}
+{% block title %}Баннеры{% endblock %}
+{% block content %}
+<h1>Баннеры: {{ ad.name }}</h1>
+<p><a href="{% url 'campaign_detail' ad.campaign_id %}">К объявлениям</a></p>
+<p><a href="{% url 'banner_add' ad.id %}">Добавить баннер</a></p>
+<table border="1" cellpadding="4">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>External ID</th>
+      <th>Размер</th>
+      <th>Файл</th>
+      <th>Статус</th>
+      <th>Действия</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for banner in object_list %}
+      <tr>
+        <td>{{ banner.id }}</td>
+        <td>{{ banner.external_id }}</td>
+        <td>{{ banner.width }}x{{ banner.height }}</td>
+        <td>{% if banner.file %}<a href="{{ banner.file.url }}">Файл</a>{% endif %}</td>
+        <td>{{ banner.get_status_display }}</td>
+        <td><a href="{% url 'banner_edit' ad.id banner.id %}">Изменить</a></td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="6">Нет баннеров</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% if is_paginated %}
+  <div>
+    {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}">Назад</a>
+    {% endif %}
+    Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}">Вперёд</a>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

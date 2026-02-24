@@ -1,0 +1,238 @@
+[
+  {
+    "model": "ads.user",
+    "pk": 1,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$JNTRMZDrA5gcFcRSWxkDNR$BOApCBGhancZ+aRGXJQLgh/3iOWD5SC/6Ty/PXjF7s0=",
+      "last_login": null,
+      "is_superuser": true,
+      "username": "admin",
+      "first_name": "",
+      "last_name": "",
+      "email": "admin@example.com",
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2026-02-24T08:00:00Z",
+      "position": "Администратор",
+      "phone": "+7 900 000-00-01",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "ads.user",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$JNTRMZDrA5gcFcRSWxkDNR$BOApCBGhancZ+aRGXJQLgh/3iOWD5SC/6Ty/PXjF7s0=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "manager1",
+      "first_name": "Иван",
+      "last_name": "Иванов",
+      "email": "manager1@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-02-24T08:05:00Z",
+      "position": "Менеджер по рекламе",
+      "phone": "+7 (900) 111-11-11",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "ads.user",
+    "pk": 3,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$JNTRMZDrA5gcFcRSWxkDNR$BOApCBGhancZ+aRGXJQLgh/3iOWD5SC/6Ty/PXjF7s0=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "manager2",
+      "first_name": "Петр",
+      "last_name": "Петров",
+      "email": "manager2@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-02-24T08:10:00Z",
+      "position": "Аккаунт-менеджер",
+      "phone": "+7 900 222 22 22",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "ads.campaign",
+    "pk": 1,
+    "fields": {
+      "name": "Весенняя распродажа",
+      "user": 2,
+      "start_date": "2026-03-01",
+      "end_date": "2026-03-31",
+      "budget": "150000.00",
+      "strategy": "even",
+      "max_impressions_per_day": null,
+      "targeting": {
+        "age": [
+          "25-35",
+          "36-45"
+        ],
+        "geo": "Москва",
+        "premium": true
+      },
+      "created_at": "2026-02-24T09:00:00Z"
+    }
+  },
+  {
+    "model": "ads.campaign",
+    "pk": 2,
+    "fields": {
+      "name": "Запуск нового продукта",
+      "user": 2,
+      "start_date": "2026-04-01",
+      "end_date": "2026-04-20",
+      "budget": "80000.00",
+      "strategy": "max",
+      "max_impressions_per_day": 120000,
+      "targeting": {
+        "interest": [
+          "tech",
+          "gadgets"
+        ],
+        "retarget": false
+      },
+      "created_at": "2026-02-24T09:05:00Z"
+    }
+  },
+  {
+    "model": "ads.campaign",
+    "pk": 3,
+    "fields": {
+      "name": "Локальная акция",
+      "user": 3,
+      "start_date": "2026-03-10",
+      "end_date": "2026-03-25",
+      "budget": "42000.00",
+      "strategy": "even",
+      "max_impressions_per_day": null,
+      "targeting": {
+        "geo": "Санкт-Петербург",
+        "age": [
+          "18-24"
+        ]
+      },
+      "created_at": "2026-02-24T09:10:00Z"
+    }
+  },
+  {
+    "model": "ads.ad",
+    "pk": 1,
+    "fields": {
+      "name": "Баннер на главную",
+      "campaign": 1,
+      "placement": "site",
+      "url": "https://example.com/spring",
+      "text": "Скидки до 40% до конца месяца",
+      "created_at": "2026-02-24T10:00:00Z"
+    }
+  },
+  {
+    "model": "ads.ad",
+    "pk": 2,
+    "fields": {
+      "name": "Реклама в приложении",
+      "campaign": 1,
+      "placement": "app",
+      "url": "https://example.com/app-offer",
+      "text": "Эксклюзивное предложение в мобильном приложении",
+      "created_at": "2026-02-24T10:05:00Z"
+    }
+  },
+  {
+    "model": "ads.ad",
+    "pk": 3,
+    "fields": {
+      "name": "Экран в магазине",
+      "campaign": 2,
+      "placement": "store_screen",
+      "url": "https://example.com/new-product",
+      "text": "Новый продукт уже в продаже",
+      "created_at": "2026-02-24T10:10:00Z"
+    }
+  },
+  {
+    "model": "ads.ad",
+    "pk": 4,
+    "fields": {
+      "name": "Локальный оффер",
+      "campaign": 3,
+      "placement": "site",
+      "url": "https://example.com/local",
+      "text": "Только для пользователей из Санкт-Петербурга",
+      "created_at": "2026-02-24T10:15:00Z"
+    }
+  },
+  {
+    "model": "ads.banner",
+    "pk": 1,
+    "fields": {
+      "ad": 1,
+      "external_id": "bnr-1001",
+      "width": 300,
+      "height": 250,
+      "file": "banners/demo_banner_1.html",
+      "status": "active",
+      "created_at": "2026-02-24T11:00:00Z"
+    }
+  },
+  {
+    "model": "ads.banner",
+    "pk": 2,
+    "fields": {
+      "ad": 1,
+      "external_id": "bnr-1002",
+      "width": 728,
+      "height": 90,
+      "file": "banners/demo_banner_2.html",
+      "status": "active",
+      "created_at": "2026-02-24T11:05:00Z"
+    }
+  },
+  {
+    "model": "ads.banner",
+    "pk": 3,
+    "fields": {
+      "ad": 2,
+      "external_id": "bnr-1003",
+      "width": 320,
+      "height": 100,
+      "file": "banners/demo_banner_3.html",
+      "status": "archived",
+      "created_at": "2026-02-24T11:10:00Z"
+    }
+  },
+  {
+    "model": "ads.banner",
+    "pk": 4,
+    "fields": {
+      "ad": 3,
+      "external_id": "bnr-1004",
+      "width": 1920,
+      "height": 1080,
+      "file": "banners/demo_banner_4.html",
+      "status": "active",
+      "created_at": "2026-02-24T11:15:00Z"
+    }
+  },
+  {
+    "model": "ads.banner",
+    "pk": 5,
+    "fields": {
+      "ad": 4,
+      "external_id": "bnr-1005",
+      "width": 468,
+      "height": 60,
+      "file": "banners/demo_banner_5.html",
+      "status": "active",
+      "created_at": "2026-02-24T11:20:00Z"
+    }
+  }
+]

@@ -23,7 +23,7 @@
         <td>{{ ad.id }}</td>
         <td><a href="{% url 'banner_list' ad.id %}">{{ ad.name }}</a></td>
         <td>{{ ad.get_placement_display }}</td>
-        <td>{{ ad.url }}</td>
+        <td>{{ ad.url }}</td>{# TODO: (SEC-11) URL объявления выводится как текст без ссылки — но если добавить <a href>, нужно проверять схему (javascript: XSS). В данный момент безопасно т.к. Django автоэкранирует #}
         <td>{{ ad.banner_count }}</td>
         <td>{{ ad.banner_formats|join:", " }}</td>
         <td>

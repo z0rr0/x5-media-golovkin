@@ -4,6 +4,7 @@
     "pk": 1,
     "fields": {
       "password": "pbkdf2_sha256$1000000$JNTRMZDrA5gcFcRSWxkDNR$BOApCBGhancZ+aRGXJQLgh/3iOWD5SC/6Ty/PXjF7s0=",
+      "_comment_TODO_SEC_13": "TODO: (SEC-13) Все 3 пользователя имеют одинаковый хеш пароля — вероятно одинаковый простой пароль. Для демо-данных допустимо, но в README нет информации о пароле для входа",
       "last_login": null,
       "is_superuser": true,
       "username": "admin",

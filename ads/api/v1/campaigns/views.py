@@ -28,7 +28,7 @@ class CampaignListCreateAPIView(BaseListAPIView):
         # При создании владелец кампании всегда берется из request.user.
         serializer = CampaignSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        campaign = create_campaign_for_user(request.user, serializer.validated_data)
+        campaign = create_campaign_for_user(request.user, serializer.validated_data)  # TODO: (DJANGO-1) Нет транзакции (transaction.atomic) — при ошибке после create данные останутся в БД в невалидном состоянии
         out = CampaignSerializer(campaign)
         return Response(out.data, status=status.HTTP_201_CREATED)
 

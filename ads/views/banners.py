@@ -14,6 +14,7 @@ class BannerListView(ProtectedPermissionView, ListView):
     template_name = "ads/banner_list.html"
 
     def dispatch(self, request, *args, **kwargs):
+        # TODO: (DJANGO-3) Та же проблема с dispatch что и в AdCreateView (DJANGO-2) — запрос к БД до проверки аутентификации
         self.ad = get_ad_for_banners(request.user, kwargs["ad_pk"])
         return super().dispatch(request, *args, **kwargs)
 
@@ -33,6 +34,7 @@ class BannerCreateView(ProtectedPermissionView, CreateView):
     template_name = "ads/banner_form.html"
 
     def dispatch(self, request, *args, **kwargs):
+        # TODO: (DJANGO-4) Та же проблема с dispatch что и DJANGO-2
         self.ad = get_ad_for_banners(request.user, kwargs["ad_pk"])
         return super().dispatch(request, *args, **kwargs)
 

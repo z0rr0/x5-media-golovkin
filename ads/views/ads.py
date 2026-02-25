@@ -14,6 +14,7 @@ class AdCreateView(ProtectedPermissionView, CreateView):
     template_name = "ads/ad_form.html"
 
     def dispatch(self, request, *args, **kwargs):
+        # TODO: (DJANGO-2) get_campaign_for_user вызывается до проверки permissions (dispatch вызывает check_permissions позже). Если пользователь не аутентифицирован, будет 404 вместо 401/403. Порядок MRO: LoginRequiredMixin должен проверяться первым
         self.campaign = get_campaign_for_user(request.user, kwargs["campaign_pk"])
         return super().dispatch(request, *args, **kwargs)
 

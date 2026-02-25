@@ -4,6 +4,7 @@ from .models import Ad, Banner, Campaign
 
 
 class CampaignForm(forms.ModelForm):
+    # TODO: (DJANGO-6) Поле targeting (JSONField) отображается как простой textarea — пользователь должен вводить JSON вручную, нет клиентской валидации формата и нет виджета
     class Meta:
         model = Campaign
         fields = [
@@ -15,6 +16,7 @@ class CampaignForm(forms.ModelForm):
             'max_impressions_per_day',
             'targeting',
         ]
+        # TODO: (DJANGO-7) Нет widgets — поля дат отображаются как обычный текстовый input вместо DateInput. Нет help_text/labels для UX
 
 
 class AdForm(forms.ModelForm):

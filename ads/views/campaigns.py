@@ -22,7 +22,7 @@ class CampaignListView(ProtectedPermissionView, ListView):
         campaigns = list(context["object_list"])
         stats = campaign_banner_stats([c.id for c in campaigns]) if campaigns else {}
         for campaign in campaigns:
-            stat = stats.get(campaign.id, {"count": 0, "formats": set()})
+            stat = stats.get(campaign.id, {"count": 0, "formats": set()})  # TODO: плохо, что в 2 местах нужно помнить этот формат
             campaign.banner_count = stat["count"]
             campaign.banner_formats = sorted(stat["formats"])
         context["object_list"] = campaigns
@@ -76,7 +76,7 @@ class CampaignDetailView(ProtectedPermissionView, DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        ads = list(Ad.objects.filter(campaign=self.object).order_by("id"))
+        ads = list(Ad.objects.filter(campaign=self.object).order_by("id"))  # TODO: (PERF-2) Нет пагинации для объявлений — если в кампании 10000 объявлений, все загрузятся в память за один запрос
         stats = ad_banner_stats([ad.id for ad in ads]) if ads else {}
         for ad in ads:
             stat = stats.get(ad.id, {"count": 0, "formats": set()})

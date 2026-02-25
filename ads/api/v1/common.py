@@ -8,6 +8,7 @@ class BaseProtectedAPIView(APIView):
     """Общий базовый API-класс: только авторизованный доступ + model permissions."""
 
     permission_classes = [permissions.IsAuthenticated, permissions.DjangoModelPermissions]
+    # TODO: (SEC-9) DjangoModelPermissions требует атрибут queryset на view для определения модели. Здесь queryset задаётся в дочерних классах, но если забыть — permissions пропустят всё. Нет throttling — API уязвим к brute-force и DoS
 
 
 class BaseListAPIView(BaseProtectedAPIView):

@@ -15,12 +15,13 @@ class CampaignSerializer(serializers.ModelSerializer):
             "budget",
             "strategy",
             "max_impressions_per_day",
-            "targeting",
+            "targeting",  # TODO: (SEC-10) JSONField targeting принимает произвольный JSON без валидации структуры — можно записать огромный JSON и забить БД, или сохранить невалидные данные таргетинга
             "created_at",
         ]
         read_only_fields = ["id", "user", "created_at"]
 
     def validate(self, attrs):
+        # TODO: (DJANGO-5) Валидация дублирует логику из Campaign.clean() — нарушение DRY. При изменении правил нужно обновлять два места. Лучше вызывать model.full_clean() в одном месте
         start_date = attrs.get("start_date", getattr(self.instance, "start_date", None))
         end_date = attrs.get("end_date", getattr(self.instance, "end_date", None))
         if start_date and end_date and end_date < start_date:

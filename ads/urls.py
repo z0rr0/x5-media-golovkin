@@ -31,4 +31,5 @@ urlpatterns = [
     path('ads/<int:ad_pk>/banners/', BannerListView.as_view(), name='banner_list'),
     path('ads/<int:ad_pk>/banners/add/', BannerCreateView.as_view(), name='banner_add'),
     path('ads/<int:ad_pk>/banners/<int:pk>/edit/', BannerUpdateView.as_view(), name='banner_edit'),
+    # TODO: (LOGIC-3) Нет маршрута для удаления баннера (BannerDeleteView) — это ОК
 ]

@@ -12,7 +12,7 @@ from django.utils.translation import gettext_lazy as _
 
 
 PHONE_VALIDATOR = RegexValidator(
-    regex=r'^\+?[\d\s\-()]+$',
+    regex=r'^\+?[\d\s\-()]+$',  # TODO: (LOGIC-4) Регулярка слишком свободная — допускает '(((((', '------', или просто пробелы. Нет проверки на минимальное количество цифр
     message='Phone number must contain only digits, spaces, +, -, and parentheses.',
 )
 
@@ -73,7 +73,7 @@ class Campaign(models.Model):
         decimal_places=2,
         verbose_name='Бюджет',
         help_text='Общий бюджет кампании.',
-    )
+    )  # TODO: (LOGIC-1) Нет валидатора MinValueValidator(0) — бюджет может быть отрицательным
     strategy = models.CharField(
         max_length=10,
         choices=Strategy.choices,
@@ -83,12 +83,12 @@ class Campaign(models.Model):
     max_impressions_per_day = models.PositiveIntegerField(
         null=True,
         blank=True,
-        validators=[MinValueValidator(0), MaxValueValidator(1_000_000)],
+        validators=[MinValueValidator(0), MaxValueValidator(1_000_000)],  # TODO: (LOGIC-2) MinValueValidator(0) разрешает 0 показов — по бизнес-логике для стратегии MAX_IMPRESSIONS должно быть >= 1
         verbose_name='Максимум показов в день',
         help_text='0-1000000. Заполняется только для стратегии "максимальные показы".',
     )
     targeting = models.JSONField(
-        default=dict,
+        default=dict,  # TODO: (DJANGO-8) default=dict — мутабельный дефолт. В Django это безопасно (вызывается как callable), но стоит добавить комментарий для ясности. Отсутствует валидация JSON-схемы
         blank=True,
         verbose_name='Таргетинги',
         help_text='Произвольный JSON с условиями таргетинга.',
@@ -105,6 +105,7 @@ class Campaign(models.Model):
         verbose_name_plural = 'Кампании'
 
     def clean(self) -> None:
+        # TODO: (ERR-1) clean() не вызывает super().clean() — нарушение контракта Django, валидация родительского класса пропускается
         errors: dict[str, str] = {}
         if self.end_date and self.start_date and self.end_date < self.start_date:
             errors['end_date'] = 'End date cannot be earlier than start date.'
@@ -201,11 +202,11 @@ class Banner(models.Model):
         help_text='Высота баннера (1-20000).',
     )
     file = models.FileField(
-        upload_to='banners/',
-        validators=[FileExtensionValidator(['gif', 'png', 'jpg', 'jpeg', 'htm', 'html'])],
+        upload_to='banners/',  # TODO: (SEC-14) Файлы загружаются с оригинальным именем — возможна перезапись чужих файлов при совпадении имён. Лучше использовать upload_to с функцией, генерирующей UUID-имена
+        validators=[FileExtensionValidator(['gif', 'png', 'jpg', 'jpeg', 'htm', 'html'])],  # TODO: (SEC-7) FileExtensionValidator проверяет только расширение файла, а не его содержимое. Можно загрузить исполняемый файл с расширением .html (XSS) или .png (полиглот). Нужна валидация MIME-типа / содержимого
         verbose_name='Файл',
         help_text='Файл баннера (gif, png, jpg, jpeg, htm, html). Хранится в MEDIA_ROOT.',
-    )
+    )  # TODO: (SEC-8) HTML-файлы отдаются напрямую из MEDIA_ROOT — это XSS-уязвимость: злоумышленник загружает HTML с JS и ворует куки/сессии. Нужно отдавать с Content-Disposition: attachment или через отдельный домен
     status = models.CharField(
         max_length=10,
         choices=Status.choices,

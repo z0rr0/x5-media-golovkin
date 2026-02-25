@@ -8,6 +8,7 @@ def _extension_from_file(name: str) -> str:
 
 
 def campaign_banner_stats(campaign_ids):
+    # TODO: (PERF-3) Загружает ВСЕ баннеры кампаний без пагинации — при большом количестве баннеров это N+1 на стероидах. Лучше использовать агрегацию через annotate/Count и Subquery
     stats = {cid: {"count": 0, "formats": set()} for cid in campaign_ids}
     rows = Banner.objects.filter(ad__campaign_id__in=campaign_ids).values(
         "ad__campaign_id", "file"

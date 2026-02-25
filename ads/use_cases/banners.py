@@ -21,13 +21,14 @@ def get_banner_for_ad(user, ad_pk: int, banner_pk: int):
 
 
 def create_banner_for_ad(ad: Ad, validated_data: dict):
+    # TODO: (ERR-6) Аналогично — objects.create() не вызывает full_clean()
     return Banner.objects.create(ad=ad, **validated_data)
 
 
 def update_banner(banner: Banner, validated_data: dict):
     for field, value in validated_data.items():
         setattr(banner, field, value)
-    banner.save()
+    banner.save()  # TODO: (ERR-7) save() без update_fields и без full_clean() — то же что и ERR-3
     return banner
 
 
